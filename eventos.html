@@ -1,0 +1,437 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda de Eventos — Cultura Gaúcha</title>
+    <meta name="description" content="Agenda de rodeios crioulos, festivais nativistas, natais gaúchos e eventos de cultura e tradicionalismo rio-grandense.">
+    <link rel="stylesheet" href="./assets/css/styles.css">
+    <link rel="icon" href="./assets/img/favicon-mate.png" type="image/png">
+    <link rel="canonical" href="https://culturagaucha.com.br/eventos.html">
+    <style>
+        .eventos-filtros { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:8px; }
+        .eventos-count { font-size:.9rem; color:var(--text-muted); margin-bottom:20px; min-height:1.4em; }
+        .eventos-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:24px; }
+        .evento-card { border-radius:var(--radius-md); overflow:hidden; box-shadow:var(--shadow-md); background:var(--bg-white); display:flex; flex-direction:column; transition:transform .18s,box-shadow .18s; }
+        .evento-card:hover { transform:translateY(-3px); box-shadow:var(--shadow-lg); }
+        .evento-card[hidden] { display:none !important; }
+        .evento-card[data-passado="true"] { display:none; }
+        .evento-ilustracao { width:100%; height:175px; overflow:hidden; display:block; }
+        .evento-ilustracao svg { width:100%; height:100%; display:block; }
+        .evento-corpo { padding:18px 20px 20px; flex:1; display:flex; flex-direction:column; }
+        .evento-categoria { display:inline-block; font-size:.7rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:3px 10px; border-radius:20px; margin-bottom:10px; }
+        .cat-natal    { background:#0d1b2a; color:#f5c842; }
+        .cat-rodeio   { background:#4a2008; color:#f5deb3; }
+        .cat-festival { background:#1e4d1a; color:#b8e0b4; }
+        .evento-titulo { font-size:1.08rem; font-weight:700; margin:0 0 8px; line-height:1.3; color:var(--text-dark); }
+        .evento-meta { display:flex; flex-wrap:wrap; gap:3px 14px; font-size:.83rem; color:var(--text-muted); margin-bottom:11px; }
+        .evento-meta-item { display:flex; align-items:center; gap:4px; }
+        .evento-desc { font-size:.9rem; line-height:1.6; flex:1; margin-bottom:16px; color:var(--text-dark); }
+        .evento-fonte { margin-top:auto; }
+        .aviso-sem-eventos { text-align:center; color:var(--text-muted); padding:40px 20px; display:none; }
+        .aviso-sem-eventos.visivel { display:block; }
+        @media(max-width:580px){ .eventos-grid{ grid-template-columns:1fr; } }
+    </style>
+</head>
+<body>
+
+<header class="top-header"><div class="container"><span>A preservação da nossa história e tradição.</span><div><a href="https://www.estado.rs.gov.br/" target="_blank" rel="noopener noreferrer">Governo do RS</a><a href="https://www.mtg.org.br/" target="_blank" rel="noopener noreferrer">MTG</a><a href="https://www.instagram.com/siteculturagaucha/" target="_blank" rel="noopener noreferrer">Instagram</a></div></div></header>
+<nav class="main-nav"><div class="container nav-wrapper"><a href="./index.html" class="brand"><h1>Cultura <span>Gaúcha</span></h1></a><button class="menu-toggle" type="button" data-nav-toggle aria-controls="site-nav" aria-expanded="false">Menu</button><div class="nav-links" id="site-nav"><a href="./index.html">Início</a><a href="./historia.html">História</a><a href="./cultura.html">Cultura</a><a href="./culinaria.html">Gastronomia</a><a href="./territorio.html">Território</a><a href="./turismo.html" class="active">Turismo</a><a href="./busca.html">Busca</a><a href="./sobre-o-site.html">Sobre</a></div></div></nav>
+
+<header class="page-header">
+    <div class="container">
+        <h1>Agenda de Eventos</h1>
+        <p>Rodeios crioulos, festivais nativistas e celebrações da tradição gaúcha no Rio Grande do Sul.</p>
+    </div>
+</header>
+
+<main>
+<div class="container"><div class="content-wrapper">
+
+    <nav aria-label="Localização na estrutura do site" class="breadcrumb">
+        <ol><li><a href="./index.html">Início</a></li><li><a href="./turismo.html">Turismo</a></li><li aria-current="page">Agenda de Eventos</li></ol>
+    </nav>
+
+    <section>
+        <h2 class="section-title">Filtrar por categoria</h2>
+        <div class="eventos-filtros" role="group" aria-label="Filtros de categoria">
+            <button class="btn btn-small" type="button" data-ev-filtro="todos">Todos</button>
+            <button class="btn btn-small btn-secondary" type="button" data-ev-filtro="Natal">Natal</button>
+            <button class="btn btn-small btn-secondary" type="button" data-ev-filtro="Rodeio">Rodeio</button>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="section-title">Próximos eventos</h2>
+        <p class="eventos-count" id="ev-count" aria-live="polite"></p>
+        <div class="eventos-grid" id="ev-grid"></div>
+        <p class="aviso-sem-eventos" id="ev-vazio">Nenhum evento encontrado para esta categoria.</p>
+    </section>
+
+    <section class="para-saber-mais">
+        <h2 class="section-title">Sobre esta agenda</h2>
+        <p>Os eventos listados aqui são selecionados manualmente a partir de anúncios oficiais dos organizadores, prefeituras e veículos de comunicação do Rio Grande do Sul. Sempre que possível, indicamos o site oficial do evento. Recomendamos confirmar datas e programação diretamente na fonte antes de planejar sua visita.</p>
+        <p style="margin-top:12px;">Conhece um evento que deveria estar aqui? Entre em contato: <a href="mailto:admin@culturagaucha.com.br">admin@culturagaucha.com.br</a></p>
+        <h3 style="margin-top:24px;">Páginas relacionadas</h3>
+        <ul>
+            <li><a href="./turismo.html">Turismo no Rio Grande do Sul</a></li>
+            <li><a href="./cultura.html">Cultura Gaúcha</a></li>
+            <li><a href="./paginas/temas/linha-do-tempo-farroupilha.html">Linha do Tempo — Revolução Farroupilha</a></li>
+        </ul>
+    </section>
+
+</div></div>
+</main>
+
+<footer><div class="container footer-content"><div class="footer-brand"><h2>Cultura <span>Gaúcha</span></h2><p>Um portal dedicado à preservação, pesquisa e divulgação da rica herança cultural do estado do Rio Grande do Sul.</p></div><div class="footer-links"><h4>Navegação Rápida</h4><ul><li><a href="./historia.html">Nossa História</a></li><li><a href="./mapa-do-site.html">Mapa do Site</a></li><li><a href="./paginas/patrimonio/fontes-bibliografia.html">Fontes</a></li><li><a href="./privacidade.html">Política de Privacidade</a></li></ul></div></div><div class="footer-bottom"><div class="container"><p>&copy; 2024 <strong>Cultura Gaúcha</strong>. Textos sob licença <a href="./licenca.html">CC BY-SA 4.0</a>. Contato: <a href="mailto:admin@culturagaucha.com.br">admin@culturagaucha.com.br</a> · <a href="https://www.instagram.com/siteculturagaucha/" target="_blank" rel="noopener noreferrer">Instagram</a>.</p></div></div></footer>
+
+<!-- SVG ilustrações (templates) -->
+<template id="svg-natal-luz">
+<svg viewBox="0 0 400 175" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <rect width="400" height="175" fill="#07111f"/>
+  <!-- estrelas -->
+  <circle cx="30" cy="22" r="1.5" fill="#fff" opacity=".8"/>
+  <circle cx="75" cy="10" r="1" fill="#fff" opacity=".6"/>
+  <circle cx="140" cy="18" r="1.5" fill="#fff" opacity=".7"/>
+  <circle cx="260" cy="12" r="1" fill="#fff" opacity=".6"/>
+  <circle cx="335" cy="20" r="1.5" fill="#fff" opacity=".8"/>
+  <circle cx="378" cy="8" r="1" fill="#fff" opacity=".5"/>
+  <circle cx="58" cy="38" r="1" fill="#fff" opacity=".5"/>
+  <circle cx="310" cy="32" r="1" fill="#fff" opacity=".5"/>
+  <!-- pinheiro esquerdo pequeno -->
+  <polygon points="85,155 70,128 85,128 62,98 85,98 72,73" fill="#1a4820"/>
+  <polygon points="85,155 100,128 85,128 108,98 85,98 98,73" fill="#133a19"/>
+  <rect x="81" y="155" width="8" height="12" fill="#5c2d10"/>
+  <!-- pinheiro central -->
+  <polygon points="200,155 177,124 200,124 165,86 200,86 173,52 200,52 184,28" fill="#1e5c26"/>
+  <polygon points="200,155 223,124 200,124 235,86 200,86 227,52 200,52 216,28" fill="#175020"/>
+  <rect x="195" y="155" width="10" height="15" fill="#5c2d10"/>
+  <!-- estrela do topo -->
+  <polygon points="200,18 202.5,26 211,26 204.5,31 207,39 200,34 193,39 195.5,31 189,26 197.5,26" fill="#f5c842"/>
+  <!-- pinheiro direito pequeno -->
+  <polygon points="315,155 300,128 315,128 292,98 315,98 302,73" fill="#1a4820"/>
+  <polygon points="315,155 330,128 315,128 338,98 315,98 328,73" fill="#133a19"/>
+  <rect x="311" y="155" width="8" height="12" fill="#5c2d10"/>
+  <!-- luzes pinheiro central -->
+  <circle cx="184" cy="78" r="3.5" fill="#e74c3c"/>
+  <circle cx="214" cy="76" r="3.5" fill="#2ecc71"/>
+  <circle cx="176" cy="97" r="3.5" fill="#3498db"/>
+  <circle cx="204" cy="96" r="3.5" fill="#f39c12"/>
+  <circle cx="224" cy="99" r="3.5" fill="#9b59b6"/>
+  <circle cx="169" cy="116" r="3.5" fill="#e74c3c"/>
+  <circle cx="192" cy="119" r="3.5" fill="#f5c842"/>
+  <circle cx="216" cy="117" r="3.5" fill="#2ecc71"/>
+  <circle cx="234" cy="113" r="3.5" fill="#3498db"/>
+  <circle cx="162" cy="134" r="3.5" fill="#f39c12"/>
+  <circle cx="184" cy="138" r="3.5" fill="#9b59b6"/>
+  <circle cx="206" cy="140" r="3.5" fill="#e74c3c"/>
+  <circle cx="228" cy="136" r="3.5" fill="#f5c842"/>
+  <circle cx="244" cy="130" r="3.5" fill="#2ecc71"/>
+  <!-- luzes pinheiros laterais -->
+  <circle cx="77" cy="108" r="2.5" fill="#f5c842"/>
+  <circle cx="92" cy="115" r="2.5" fill="#e74c3c"/>
+  <circle cx="80" cy="130" r="2.5" fill="#3498db"/>
+  <circle cx="307" cy="108" r="2.5" fill="#2ecc71"/>
+  <circle cx="322" cy="112" r="2.5" fill="#f39c12"/>
+  <circle cx="310" cy="128" r="2.5" fill="#9b59b6"/>
+  <!-- neve -->
+  <circle cx="45" cy="62" r="2" fill="#fff" opacity=".4"/>
+  <circle cx="130" cy="48" r="1.5" fill="#fff" opacity=".35"/>
+  <circle cx="265" cy="52" r="2" fill="#fff" opacity=".4"/>
+  <circle cx="358" cy="68" r="1.5" fill="#fff" opacity=".35"/>
+  <circle cx="22" cy="95" r="1.5" fill="#fff" opacity=".25"/>
+  <circle cx="385" cy="85" r="2" fill="#fff" opacity=".25"/>
+</svg>
+</template>
+
+<template id="svg-natal-gaucho">
+<svg viewBox="0 0 400 175" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <rect width="400" height="175" fill="#0c1f10"/>
+  <!-- colinas do pampa -->
+  <ellipse cx="90" cy="175" rx="160" ry="40" fill="#112a16"/>
+  <ellipse cx="310" cy="178" rx="150" ry="35" fill="#0e2412"/>
+  <ellipse cx="200" cy="178" rx="220" ry="30" fill="#0a1e0d"/>
+  <!-- estrelas -->
+  <circle cx="28" cy="22" r="1.5" fill="#fff" opacity=".7"/>
+  <circle cx="82" cy="12" r="1" fill="#fff" opacity=".5"/>
+  <circle cx="155" cy="20" r="1.5" fill="#fff" opacity=".7"/>
+  <circle cx="265" cy="13" r="1" fill="#fff" opacity=".5"/>
+  <circle cx="345" cy="22" r="1.5" fill="#fff" opacity=".7"/>
+  <circle cx="380" cy="9" r="1" fill="#fff" opacity=".5"/>
+  <!-- Cruz do Sul -->
+  <circle cx="318" cy="28" r="2" fill="#f5e8b0" opacity=".9"/>
+  <circle cx="310" cy="38" r="2" fill="#f5e8b0" opacity=".9"/>
+  <circle cx="326" cy="40" r="1.5" fill="#f5e8b0" opacity=".7"/>
+  <circle cx="312" cy="48" r="2" fill="#f5e8b0" opacity=".9"/>
+  <!-- estrela de natal (Tchê Noel) -->
+  <polygon points="80,35 82.5,43 91,43 84.5,48 87,56 80,51 73,56 75.5,48 69,43 77.5,43" fill="#f5c842" opacity=".9"/>
+  <!-- silhueta gaúcho -->
+  <!-- chapéu -->
+  <ellipse cx="200" cy="78" rx="26" ry="7" fill="#150a02"/>
+  <rect x="182" y="58" width="36" height="22" rx="5" fill="#150a02"/>
+  <ellipse cx="200" cy="58" rx="18" ry="5" fill="#0d0601"/>
+  <!-- cabeça -->
+  <circle cx="200" cy="92" r="13" fill="#2a1004"/>
+  <!-- lenço vermelho -->
+  <ellipse cx="200" cy="102" rx="9" ry="4" fill="#c1121f" opacity=".85"/>
+  <!-- corpo/poncho -->
+  <ellipse cx="200" cy="135" rx="32" ry="38" fill="#150a02"/>
+  <!-- braços -->
+  <line x1="172" y1="125" x2="148" y2="145" stroke="#150a02" stroke-width="14" stroke-linecap="round"/>
+  <line x1="228" y1="125" x2="252" y2="145" stroke="#150a02" stroke-width="14" stroke-linecap="round"/>
+  <!-- cuia de chimarrão -->
+  <rect x="246" y="136" width="14" height="20" rx="3" fill="#5c2d10"/>
+  <line x1="253" y1="128" x2="253" y2="136" stroke="#8B9467" stroke-width="2.5" stroke-linecap="round"/>
+  <ellipse cx="253" cy="128" rx="4" ry="3" fill="#6b7a3a" opacity=".8"/>
+  <!-- franjas poncho -->
+  <line x1="172" y1="148" x2="166" y2="168" stroke="#4a2a08" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="179" y1="152" x2="173" y2="172" stroke="#4a2a08" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="221" y1="152" x2="227" y2="172" stroke="#4a2a08" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="228" y1="148" x2="234" y2="168" stroke="#4a2a08" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- neve leve -->
+  <circle cx="55" cy="58" r="2" fill="#fff" opacity=".4"/>
+  <circle cx="135" cy="45" r="1.5" fill="#fff" opacity=".35"/>
+  <circle cx="270" cy="50" r="2" fill="#fff" opacity=".4"/>
+  <circle cx="360" cy="62" r="1.5" fill="#fff" opacity=".35"/>
+</svg>
+</template>
+
+<template id="svg-rodeio-serra">
+<svg viewBox="0 0 400 175" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <!-- céu pampa amanhecer -->
+  <rect width="400" height="175" fill="#c8724a"/>
+  <rect y="80" width="400" height="95" fill="#8b5e32"/>
+  <!-- sol nascente -->
+  <ellipse cx="200" cy="82" rx="200" ry="12" fill="#f0a060" opacity=".5"/>
+  <circle cx="200" cy="82" r="28" fill="#f5b040" opacity=".7"/>
+  <!-- pinheiros serra gaúcha (fundo) -->
+  <polygon points="30,82 20,110 40,110" fill="#1a3d1a" opacity=".6"/>
+  <polygon points="55,78 43,112 67,112" fill="#1a4820" opacity=".6"/>
+  <polygon points="345,80 333,112 357,112" fill="#1a4820" opacity=".6"/>
+  <polygon points="368,76 356,108 380,108" fill="#1a3d1a" opacity=".6"/>
+  <!-- colinas -->
+  <ellipse cx="80" cy="82" rx="130" ry="22" fill="#6b4a24"/>
+  <ellipse cx="320" cy="84" rx="120" ry="20" fill="#5c3e1e"/>
+  <!-- cavalo em galope (silhueta) -->
+  <!-- corpo -->
+  <ellipse cx="210" cy="122" rx="52" ry="26" fill="#1a0a00" transform="rotate(-8 210 122)"/>
+  <!-- pescoço -->
+  <ellipse cx="248" cy="96" rx="14" ry="30" fill="#1a0a00" transform="rotate(30 248 96)"/>
+  <!-- cabeça -->
+  <ellipse cx="265" cy="72" rx="18" ry="13" fill="#1a0a00" transform="rotate(-15 265 72)"/>
+  <!-- orelhas -->
+  <polygon points="258,62 254,52 263,60" fill="#1a0a00"/>
+  <polygon points="268,60 265,50 272,58" fill="#1a0a00"/>
+  <!-- focinho -->
+  <ellipse cx="275" cy="78" rx="8" ry="6" fill="#280d00"/>
+  <!-- pernas dianteiras (galope) -->
+  <rect x="250" y="140" width="11" height="32" rx="5" fill="#1a0a00" transform="rotate(-25 250 140)"/>
+  <rect x="268" y="135" width="11" height="30" rx="5" fill="#1a0a00" transform="rotate(15 268 135)"/>
+  <!-- pernas traseiras -->
+  <rect x="172" y="138" width="11" height="32" rx="5" fill="#1a0a00" transform="rotate(-15 172 138)"/>
+  <rect x="190" y="140" width="11" height="30" rx="5" fill="#1a0a00" transform="rotate(25 190 140)"/>
+  <!-- cauda -->
+  <path d="M160,116 C140,102 128,120 133,142" stroke="#1a0a00" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <!-- cavaleiro -->
+  <circle cx="222" cy="90" r="13" fill="#1a0a00"/>
+  <ellipse cx="218" cy="110" rx="15" ry="20" fill="#1a0a00"/>
+  <!-- chapéu gaúcho -->
+  <ellipse cx="222" cy="80" rx="18" ry="5" fill="#1a0a00"/>
+  <rect x="210" y="66" width="24" height="16" rx="4" fill="#1a0a00"/>
+  <!-- laço -->
+  <path d="M210,98 C240,74 270,68 282,82" stroke="#c8a04a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <ellipse cx="282" cy="85" rx="18" ry="12" stroke="#c8a04a" stroke-width="2.5" fill="none" transform="rotate(-20 282 85)" opacity=".75"/>
+</svg>
+</template>
+
+<template id="svg-rodeio-pampa">
+<svg viewBox="0 0 400 175" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <!-- céu pampa entardecer -->
+  <rect width="400" height="175" fill="#a0522d"/>
+  <rect y="88" width="400" height="87" fill="#6b3a1a"/>
+  <!-- horizonte -->
+  <ellipse cx="200" cy="90" rx="260" ry="14" fill="#8b4a22" opacity=".7"/>
+  <!-- sol poente -->
+  <circle cx="340" cy="88" r="30" fill="#f5a020" opacity=".6"/>
+  <ellipse cx="340" cy="88" rx="260" ry="10" fill="#e08030" opacity=".3"/>
+  <!-- colinas pampa -->
+  <ellipse cx="60" cy="90" rx="110" ry="20" fill="#5c3010"/>
+  <ellipse cx="310" cy="92" rx="130" ry="18" fill="#4a2808"/>
+  <!-- cavalo empinado (silhueta) -->
+  <!-- corpo -->
+  <ellipse cx="195" cy="128" rx="46" ry="28" fill="#1a0800" transform="rotate(-20 195 128)"/>
+  <!-- pescoço/cabeça levantados -->
+  <ellipse cx="225" cy="88" rx="13" ry="35" fill="#1a0800" transform="rotate(15 225 88)"/>
+  <ellipse cx="238" cy="58" rx="16" ry="12" fill="#1a0800" transform="rotate(-10 238 58)"/>
+  <!-- orelhas -->
+  <polygon points="231,49 227,39 236,47" fill="#1a0800"/>
+  <polygon points="241,47 239,37 246,45" fill="#1a0800"/>
+  <!-- pernas dianteiras empinadas -->
+  <rect x="230" y="130" width="11" height="30" rx="5" fill="#1a0800" transform="rotate(-50 230 130)"/>
+  <rect x="246" y="124" width="11" height="30" rx="5" fill="#1a0800" transform="rotate(-70 246 124)"/>
+  <!-- pernas traseiras -->
+  <rect x="166" y="140" width="11" height="34" rx="5" fill="#1a0800" transform="rotate(8 166 140)"/>
+  <rect x="184" y="142" width="11" height="32" rx="5" fill="#1a0800" transform="rotate(-2 184 142)"/>
+  <!-- cauda -->
+  <path d="M150,120 C128,105 118,128 124,152" stroke="#1a0800" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <!-- cavaleiro -->
+  <circle cx="208" cy="92" r="13" fill="#1a0800"/>
+  <ellipse cx="203" cy="112" rx="14" ry="20" fill="#1a0800"/>
+  <!-- chapéu -->
+  <ellipse cx="208" cy="82" rx="18" ry="5" fill="#1a0800"/>
+  <rect x="197" y="68" width="22" height="16" rx="4" fill="#1a0800"/>
+  <!-- poncho hint -->
+  <path d="M192,108 C175,118 170,135 174,150" stroke="#1a0800" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <!-- laço em círculo -->
+  <ellipse cx="275" cy="80" rx="30" ry="20" stroke="#c8a04a" stroke-width="2.5" fill="none" transform="rotate(-15 275 80)" opacity=".8"/>
+  <path d="M205,98 C235,78 258,72 248,78" stroke="#c8a04a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+</svg>
+</template>
+
+<script>
+var HOJE = new Date();
+HOJE.setHours(0,0,0,0);
+
+var ILUSTRACOES = {
+    'natal-luz':    document.getElementById('svg-natal-luz').content.firstElementChild.outerHTML,
+    'natal-gaucho': document.getElementById('svg-natal-gaucho').content.firstElementChild.outerHTML,
+    'rodeio-serra': document.getElementById('svg-rodeio-serra').content.firstElementChild.outerHTML,
+    'rodeio-pampa': document.getElementById('svg-rodeio-pampa').content.firstElementChild.outerHTML
+};
+
+var eventos = [
+    {
+        titulo: 'Natal Luz de Gramado',
+        categoria: 'Natal',
+        local: 'Gramado — RS',
+        data_inicio: '2026-11-22',
+        data_fim: '2027-01-17',
+        data_exibicao: '22 nov 2026 – 17 jan 2027',
+        desc: 'Um dos maiores eventos natalinos do Brasil: 88 dias de programação em Gramado, com espetáculos pagos e mais de 400 atrações gratuitas. Iluminação especial, shows, teatro e decoração natalina por toda a cidade da Serra Gaúcha.',
+        url: 'https://natalluzdegramado.com.br/',
+        url_label: 'Site oficial',
+        ilustracao: 'natal-luz'
+    },
+    {
+        titulo: 'Natal Gaúcho de São Francisco de Paula',
+        categoria: 'Natal',
+        local: 'São Francisco de Paula — RS',
+        data_inicio: '2026-12-06',
+        data_fim: '2026-12-27',
+        data_exibicao: 'Domingos de dezembro de 2026',
+        desc: 'Programação natalina com identidade gaúcha: shows musicais no Centro de Eventos, espetáculos e as "Paradinhas de Natal" no Lago São Bernardo com a personagem Tchê Noel. Entrada gratuita.',
+        url: 'https://portaldafolha.com.br/2026/11/30/natal-gaucho-de-sao-francisco-de-paula-reune-musica-e-atracoes-culturais-em-dezembro/',
+        url_label: 'Mais informações',
+        ilustracao: 'natal-gaucho'
+    },
+    {
+        titulo: '39º Rodeio Crioulo Nacional',
+        categoria: 'Rodeio',
+        local: 'Santo Antônio da Patrulha — RS',
+        data_inicio: '2026-12-10',
+        data_fim: '2026-12-13',
+        data_exibicao: '10 a 13 de dezembro de 2026',
+        desc: 'Tradicional rodeio crioulo gaúcho no Sindicato Rural de Santo Antônio da Patrulha. Competição de laço comprido, apresentações de prendas, bailes nativistas e desfile de cavalarianas.',
+        url: 'https://www.sympla.com.br/evento/bailes-rodeio-santo-antonio-da-patrulha-2026/3651082',
+        url_label: 'Ingressos e programação',
+        ilustracao: 'rodeio-pampa'
+    },
+    {
+        titulo: '42º Rodeio Crioulo Nacional de Canela',
+        categoria: 'Rodeio',
+        local: 'Canela — RS',
+        data_inicio: '2027-01-06',
+        data_fim: '2027-01-10',
+        data_exibicao: '6 a 10 de janeiro de 2027',
+        desc: 'Uma das mais tradicionais competições de rodeio crioulo da Serra Gaúcha, com premiação superior a R$ 200 mil. Realizado no Parque de Rodeios Saiqui, em Canela, com bailes nativistas e programação cultural.',
+        url: 'https://www.passeios.org/eventos/rodeio-crioulo-nacional-canela-2027/',
+        url_label: 'Mais informações',
+        ilustracao: 'rodeio-serra'
+    },
+    {
+        titulo: '35º Rodeio Crioulo de Giruá',
+        categoria: 'Rodeio',
+        local: 'Giruá — RS',
+        data_inicio: '2027-01-23',
+        data_fim: '2027-01-26',
+        data_exibicao: '23 a 26 de janeiro de 2027',
+        desc: 'Rodeio crioulo no noroeste gaúcho, com provas de laço comprido, aparte a cavalo, bailes e shows nativistas. Uma das festas mais aguardadas da região Missioneira.',
+        url: 'https://jornalnoroeste.com.br/noticia/regiao/35-rodeio-crioulo-de-girua-acontece-de-23-a-26-de-janeiro',
+        url_label: 'Mais informações',
+        ilustracao: 'rodeio-pampa'
+    },
+    {
+        titulo: 'IV Rodeio Internacional de Tapejara',
+        categoria: 'Rodeio',
+        local: 'Tapejara — RS',
+        data_inicio: '2027-01-28',
+        data_fim: '2027-01-31',
+        data_exibicao: '28 a 31 de janeiro de 2027',
+        desc: 'Rodeio internacional no Parque Municipal de Tapejara, com premiação de R$ 200 mil. Competições de laço, apresentações de cavalarianas, shows e atividades de cultura gaúcha.',
+        url: 'https://www.passeios.org/eventos/rodeio-internacional-de-tapejara-2027/',
+        url_label: 'Mais informações',
+        ilustracao: 'rodeio-serra'
+    }
+];
+
+function parsData(str) {
+    var p = str.split('-');
+    return new Date(+p[0], +p[1]-1, +p[2]);
+}
+
+function renderEventos(filtro) {
+    var grid = document.getElementById('ev-grid');
+    var vazio = document.getElementById('ev-vazio');
+    var count = document.getElementById('ev-count');
+    grid.innerHTML = '';
+    var visiveis = 0;
+
+    eventos.forEach(function(ev) {
+        var fim = parsData(ev.data_fim);
+        var passado = fim < HOJE;
+        if (passado) return;
+        if (filtro !== 'todos' && ev.categoria !== filtro) return;
+
+        visiveis++;
+        var catClass = 'cat-' + ev.categoria.toLowerCase();
+        var card = document.createElement('article');
+        card.className = 'evento-card';
+        card.setAttribute('data-categoria', ev.categoria);
+        card.innerHTML =
+            '<div class="evento-ilustracao" aria-hidden="true">' + (ILUSTRACOES[ev.ilustracao] || '') + '</div>' +
+            '<div class="evento-corpo">' +
+              '<span class="evento-categoria ' + catClass + '">' + ev.categoria + '</span>' +
+              '<h3 class="evento-titulo">' + ev.titulo + '</h3>' +
+              '<div class="evento-meta">' +
+                '<span class="evento-meta-item">📅 ' + ev.data_exibicao + '</span>' +
+                '<span class="evento-meta-item">📍 ' + ev.local + '</span>' +
+              '</div>' +
+              '<p class="evento-desc">' + ev.desc + '</p>' +
+              '<div class="evento-fonte">' +
+                '<a href="' + ev.url + '" class="btn btn-small" target="_blank" rel="noopener noreferrer">' + ev.url_label + ' ↗</a>' +
+              '</div>' +
+            '</div>';
+        grid.appendChild(card);
+    });
+
+    count.textContent = visiveis === 0 ? '' : visiveis + (visiveis === 1 ? ' evento encontrado' : ' eventos encontrados');
+    vazio.classList.toggle('visivel', visiveis === 0);
+}
+
+renderEventos('todos');
+
+document.querySelectorAll('[data-ev-filtro]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+        document.querySelectorAll('[data-ev-filtro]').forEach(function(b) {
+            b.classList.remove('btn');
+            b.classList.add('btn-secondary');
+            b.classList.add('btn');
+        });
+        btn.classList.remove('btn-secondary');
+        renderEventos(btn.getAttribute('data-ev-filtro'));
+    });
+});
+</script>
+<script src="./assets/js/script.js" defer></script>
+</body>
+</html>
