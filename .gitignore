@@ -3,6 +3,9 @@
 .claude
 .github
 
+# Arquivos temporários e de trabalho
+tmp/
+
 # Backups grandes — não versionar
 site.zip
 site1.2.zip
