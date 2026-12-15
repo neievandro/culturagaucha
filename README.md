@@ -6,6 +6,7 @@ Site estatico em HTML, CSS e JavaScript sobre cultura, historia, gastronomia, te
 
 - `index.html`: pagina inicial.
 - `historia.html`, `cultura.html`, `culinaria.html`, `territorio.html`, `turismo.html`, `patrimonio.html`: hubs principais.
+- `eventos.html`: agenda de eventos culturais e tradicionalistas.
 - `busca.html`, `mapa-do-site.html`: paginas funcionais.
 - `sobre-o-site.html`, `licenca.html`, `privacidade.html`, `governanca.html`: paginas institucionais.
 - `404.html`: pagina tecnica de erro.
@@ -22,12 +23,12 @@ Site estatico em HTML, CSS e JavaScript sobre cultura, historia, gastronomia, te
 
 ## Conteudo Publico
 
-O site possui `156` paginas publicas listadas no `sitemap.xml`.
+O site possui `232` paginas publicas listadas no `sitemap.xml`.
 
 Tipos principais:
 
-- `hub`: 7 paginas.
-- `conteudo`: 143 paginas, todas em `paginas/`.
+- `hub`: 8 paginas (inclui `eventos.html`).
+- `conteudo`: 218 paginas, todas em `paginas/`.
 - `funcional`: 2 paginas.
 - `institucional`: 4 paginas.
 
@@ -35,6 +36,7 @@ Paginas tecnicas fora do sitemap:
 
 - `404.html`
 - `template.html`
+- `paginas/historia/_template-historia.html`
 
 ## Regras Importantes
 
@@ -47,6 +49,7 @@ Paginas tecnicas fora do sitemap:
 
 ## Documentacao
 
+- `docs/contexto-do-site.md`: referencia completa do projeto para agentes e colaboradores externos.
 - `docs/taxonomia.md`: tipos de pagina, temas e criterios de classificacao.
 - `docs/guia-editorial.md`: padroes de conteudo, fontes, imagens e links.
 - `docs/publicacao.md`: checklist de validacao antes de publicar.
