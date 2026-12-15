@@ -251,7 +251,7 @@ git push origin main
 - CI/CD via GitHub Actions
 - Scripts de manutenção (validação, auditoria de profundidade, carimbagem de datas)
 - Correções históricas na linha do tempo da Revolução Federalista (Degola do Boi Preto, Batalha de Passo Fundo)
-- Dicionário de Gauchês ampliado: 30 novos termos, 2 novos temas (Território e paisagem; Clima e fenômenos naturais), totalizando mais de 130 termos em 12 categorias
+- Dicionário de Gauchês ampliado: 30 novos termos, 2 novos temas (Território e paisagem; Clima e fenômenos naturais), totalizando 161 termos em 12 categorias
 - `docs/contexto-do-site.md` criado como referência para agentes externos
 - `CLAUDE.md` e `AGENTS.md` reorganizados: removidas regras de fórum, mantido contexto do site
 - Validador (`tools/validate-site.js`) melhorado: exclui `_template-historia.html` da contagem e ignora hrefs de fragmentos JS/placeholders
