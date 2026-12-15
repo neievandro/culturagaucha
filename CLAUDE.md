@@ -1,24 +1,20 @@
-# Regras da Plataforma A — Correção de Fóruns
+# Site Cultura Gaúcha
 
-## Navegação
+Site estático sobre cultura, história, gastronomia e tradições do Rio Grande do Sul.
+Repositório: https://github.com/neievandro/culturagaucha
 
-- Sempre que o usuário pedir para acessar as disciplinas, navegue para https://uniceplacead.grupoa.education/plataforma/my/courses usando a aba real do Chrome (`mcp__claude-in-chrome__*`).
-- Sempre que o usuário pedir para acessar as correções de uma disciplina, na tela de disciplinas clique no ícone da prancheta (Central de avaliações) abaixo da disciplina referida.
+## Contexto completo do projeto
 
-## Início de cada correção de fórum
+Leia `docs/contexto-do-site.md` antes de qualquer alteração. O arquivo cobre estrutura,
+tecnologias, padrões de página, regras de SEO, comandos de validação e funcionalidades
+implementadas.
 
-Antes de começar as correções de qualquer fórum:
+## Regra de commit
 
-1. Clique em **Detalhes da atividade** para ler a proposta do fórum.
-2. Clique novamente em **Detalhes da atividade** para fechar.
-3. Clique no nome do aluno (dropdown no topo) para abrir a lista.
-4. Clique em **Não corrigidos**.
-5. Clique no primeiro aluno da lista.
-6. Clique fora da lista para fechá-la.
+Nunca commitar nem fazer push sem autorização explícita. Aguardar "Pode fazer o commit
+e o push." antes de executar.
 
-## Regras absolutas
+## Outros arquivos de instrução
 
-- **Nunca** clique em **Sem respostas**.
-- **Nunca** atribua nota a um aluno que não enviou resposta ao fórum.
-- **Feedbacks** devem ter no máximo **30 palavras**.
-- **Busca de alunos**: sempre clique no **X** da caixa de busca para limpar antes de digitar um novo nome.
+- `instrucoes-forum.md` — regras para correção de fóruns na Plataforma A (uso separado,
+  não relacionado ao desenvolvimento do site).
