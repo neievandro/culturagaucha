@@ -1,7 +1,7 @@
 # Contexto do Site — Cultura Gaúcha
 
 Documento de referência para agentes e colaboradores que passam a trabalhar neste projeto.
-Atualizado em: 2026-12-14. Informações técnicas verificadas no código; decisões de projeto
+Atualizado em: 2026-12-15. Informações técnicas verificadas no código; decisões de projeto
 recuperadas do histórico de desenvolvimento são sinalizadas com `[histórico]`.
 
 ---
@@ -241,7 +241,7 @@ git push origin main
 
 ## Funcionalidades Concluídas `[histórico]`
 
-- Site estático completo com ~170 páginas HTML
+- Site estático completo com ~232 páginas HTML públicas
 - Busca local JS (sem backend)
 - Tema escuro
 - Linha do tempo interativa (Revolução Farroupilha, Revolução Federalista)
@@ -251,6 +251,10 @@ git push origin main
 - CI/CD via GitHub Actions
 - Scripts de manutenção (validação, auditoria de profundidade, carimbagem de datas)
 - Correções históricas na linha do tempo da Revolução Federalista (Degola do Boi Preto, Batalha de Passo Fundo)
+- Dicionário de Gauchês ampliado: 30 novos termos, 2 novos temas (Território e paisagem; Clima e fenômenos naturais), totalizando mais de 130 termos em 12 categorias
+- `docs/contexto-do-site.md` criado como referência para agentes externos
+- `CLAUDE.md` e `AGENTS.md` reorganizados: removidas regras de fórum, mantido contexto do site
+- Validador (`tools/validate-site.js`) melhorado: exclui `_template-historia.html` da contagem e ignora hrefs de fragmentos JS/placeholders
 
 ---
 
@@ -266,8 +270,7 @@ git push origin main
 
 ## Arquivos que NÃO devem ser alterados neste contexto
 
-- `CLAUDE.md` — regras de correção de fóruns da Plataforma A (uso pelo proprietário)
-- `AGENTS.md` — idem
+- `instrucoes-forum.md` — regras de correção de fóruns da Plataforma A (uso pelo proprietário; não relacionado ao desenvolvimento do site)
 
 ---
 
