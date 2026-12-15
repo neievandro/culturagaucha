@@ -2,6 +2,38 @@
 
 Histórico de mudanças do site Cultura Gaúcha. Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [1.4] - 2026-12-15
+
+### Dicionário de Gauchês
+- Adicionados 30 novos termos em 8 categorias existentes e 2 novas categorias: **Território e paisagem** (Banhado, Coxilha, Estiva, Lomba, Rincão, Sanga) e **Clima e fenômenos naturais** (Friagem, Minuano, Pampeiro).
+- Novos termos distribuídos nas categorias existentes: Arribar, Bodega, Carneada, Chuleta, Colono, Encruar, Estância, Estiva, Gauderiada, Lomilho, Maragato, Matreiro, Naco, Nativismo, Nativista, Paleta, Palheiro, Parelha, Patrão, Pica-pau, Pingo, Querenciar, Rebenque, Repuntar, Xirú.
+- Descrição do glossário atualizada: mais de 130 termos em 12 categorias temáticas.
+
+### Nova página e agenda de eventos
+- Criada a página **Agenda de Eventos** (`eventos.html`) com cards filtráveis por categoria, ilustrações SVG inline e ocultação automática de eventos encerrados.
+- Eventos cadastrados: Natal Luz de Gramado, Natal Gaúcho de São Francisco de Paula, Rodeios Crioulos de dez/2026 e jan/2027.
+- Página vinculada ao `index.html`, `turismo.html`, `mapa-do-site.html` e `sitemap.xml`.
+
+### Instagram
+- Link para `instagram.com/siteculturagaucha/` adicionado ao cabeçalho e rodapé de todas as páginas.
+
+### Linha do tempo da Revolução Federalista
+- Corrigida data e posição cronológica da Degola do Boi Preto (5 abr. 1894).
+- Adicionada a Batalha de Passo Fundo (27 jun. 1894).
+- Seção "Para saber mais" atualizada com fontes acadêmicas verificadas.
+
+### Correções
+- Corrigido link quebrado em `paginas/literatura/a-asa-esquerda-do-anjo.html`: `imigracao-gaucha.html` → `imigracao.html`.
+
+### Validador (`tools/validate-site.js`)
+- Exclui `paginas/historia/_template-historia.html` da contagem de páginas públicas e da verificação de links.
+- Ignora hrefs que são fragmentos de código JavaScript ou placeholders (`'...`, `[...`).
+
+### Documentação
+- Criado `docs/contexto-do-site.md` com referência completa do projeto para agentes e colaboradores externos.
+- `CLAUDE.md` e `AGENTS.md` reorganizados: removidas regras de fórum (movidas para `instrucoes-forum.md`), mantido apenas contexto do site.
+- `.gitignore` atualizado para excluir a pasta `tmp/`; arquivos de trabalho anteriormente commitados foram removidos do repositório.
+
 ## [1.3] - 2026-07-09
 
 ### Links de pesquisa externa ("Para saber mais")
