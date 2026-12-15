@@ -27,7 +27,7 @@ function walkHtml(dir, files = []) {
 }
 
 const allHtmlFiles = walkHtml(root);
-const TECHNICAL_PAGES = new Set(['404.html', 'template.html']);
+const TECHNICAL_PAGES = new Set(['404.html', 'template.html', 'paginas/historia/_template-historia.html']);
 
 // 1. Sintaxe do JavaScript.
 try {
@@ -108,10 +108,12 @@ if (relIssues.length) {
 let brokenLinks = [];
 for (const file of allHtmlFiles) {
     const rel = path.relative(root, file).replace(/\\/g, '/');
+    if (TECHNICAL_PAGES.has(rel)) continue;
     const content = fs.readFileSync(file, 'utf8');
     const hrefs = [...content.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
     for (const href of hrefs) {
         if (/^(https?:)?\/\//.test(href) || href.startsWith('mailto:') || href.startsWith('tel:') || href.startsWith('#')) continue;
+        if (href.startsWith("'") || href.startsWith('[')) continue;
         const cleanHref = href.split('#')[0];
         if (!cleanHref) continue;
         const targetPath = path.resolve(path.dirname(file), cleanHref);
